@@ -1,0 +1,108 @@
+/* CSS for PersonalDataComponent component */
+
+/* ── Label (Geburtsdatum, Adresse, etc.) ── */
+.pd-card__label {
+    font-size: var(--cv-fs-tiny);
+    color: var(--cv-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    display: block;
+}
+
+/* ── Value (Main content) ── */
+.pd-card__value {
+    color: var(--cv-primary);
+    font-size: var(--cv-fs-small);
+    font-weight: 500;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+/* ── Link Styling ── */
+.pd-card__link {
+    color: var(--cv-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--cv-fs-small);
+    transition: all 0.2s ease;
+    position: relative;
+    display: inline-block;
+}
+
+    .pd-card__link::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--cv-accent);
+        transition: width 0.2s ease;
+    }
+
+    .pd-card__link:hover {
+        color: var(--cv-primary);
+    }
+
+        .pd-card__link:hover::after {
+            width: 100%;
+        }
+
+/* ── Subtitle (for Ausbildungsart) ── */
+.pd-card__subtitle {
+    font-size: var(--cv-fs-tiny);
+    color: var(--cv-body);
+    margin-top: 0.4rem;
+    font-style: italic;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+/* ── Responsive: Mobile (< 768px) ── */
+@media (max-width: 767px) {
+    .pd-card {
+        padding: 0.875rem;
+        gap: 0.6rem;
+        border-left-width: 3px;
+    }
+
+    .pd-card__icon {
+        font-size: 1.25rem;
+        min-width: 1.75rem;
+    }
+
+    .pd-card__label {
+        font-size: calc(var(--cv-fs-tiny) - 0.05rem);
+    }
+
+    .pd-card__value {
+        font-size: calc(var(--cv-fs-small) - 0.05rem);
+    }
+}
+
+/* ── Print Styles ── */
+@media print {
+    .pd-card {
+        box-shadow: none;
+        border: 1px solid var(--cv-line);
+        background: white;
+        page-break-inside: avoid;
+    }
+
+        .pd-card:hover {
+            background: white;
+            transform: none;
+            box-shadow: none;
+        }
+
+    .pd-card__link {
+        color: var(--cv-body);
+        text-decoration: underline;
+    }
+
+        .pd-card__link::after {
+            display: none;
+        }
+}

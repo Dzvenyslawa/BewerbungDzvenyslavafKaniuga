@@ -1,0 +1,29 @@
+@* Education *@
+
+<section class="mb-4">
+    <h2 class="cv-h2">Ausbildung</h2>
+
+    @foreach (var e in Items)
+    {
+        <div class="row align-items-start mb-5">
+            <div style="width: 150px; flex-shrink: 0;">
+                <div class="cv-period">@e.Period</div>
+            </div>
+            <div style="flex: 1; padding-left: 2rem;">
+                <div class="cv-entry-title">@e.Degree</div>
+                <div class="cv-entry-sub">@e.School</div>
+            </div>
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter]
+    public List<Edu> Items { get; set; } = new()
+    {
+        new("09/2024 – heute",   "Fachinformatikerin für Anwendungsentwicklung", "Multi Media Berufsbildende Schulen (MMBbS), Hannover"),
+        new("03/2023 – 07/2024", "Full-Stack-Entwicklung – Grundlagenkurs",       "Online-Weiterbildung (JavaScript, HTML, CSS)"),
+        new("09/2005 – 08/2010", "Diplom-Juristin, Rechtswissenschaften",         "Nationale Iwan-Franko-Universität, Lwiw (Ukraine)")
+    };
+    public record Edu(string Period, string Degree, string School);
+}

@@ -1,0 +1,232 @@
+﻿/* HeaderComponent.razor.css
+   Scoped — matches the PDF exactly.
+   Variables from app.css :root are available here. */
+
+/* ── Dark band ── */
+/*.cv-header {
+    background: #2d3444;
+    overflow: hidden;*/      /* photo flush — no gaps */
+/*}*/
+
+/* ── Photo: flush top/bottom/left, no rounding, no shadow ── */
+/*.cv-header__photo {
+    width: 160px;
+    height: 200px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    flex-shrink: 0;
+    border-radius: 0;*/      /* square — exactly like PDF */
+/*}*/
+
+/* ── Text block beside photo ── */
+/*.cv-header__text {
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;*/               /* take remaining width */
+    /*min-width: 0;*/          /* allow flex child to shrink */
+/*}*/
+
+/* ── Name ── */
+/*.cv-header__name {
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: .5px;
+    color: #fff;
+    margin: 0 0 .25rem;
+    white-space: nowrap;*/   /* keep on one line */
+/*}*/
+
+/* ── Role ── */
+/*.cv-header__role {
+    font-size: .98rem;
+    font-weight: 300;
+    color: #b9c0cc;
+    margin-bottom: 1rem;
+}*/
+
+/* ── Contacts: force ONE line ── */
+/*.cv-header__contact {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;*/     /* no wrap — stays on one line */
+    /*align-items: center;
+    gap: 1.8rem;
+    font-size: .8rem;
+    color: #cfd4dd;
+    padding-top: .75rem;
+    border-top: 1px solid rgba(255,255,255,.15);
+    overflow: hidden;
+}
+
+.cv-header__contact i {
+    margin-right: .25rem;
+    opacity: .75;
+    font-size: .8rem;
+}*/
+
+/* ── Mobile ── */
+/*@media (max-width: 767px) {
+    .cv-header .d-flex    { flex-direction: column; }
+    .cv-header__photo     { width: 100%; height: 160px; }
+    .cv-header__text      { padding: 1.25rem; text-align: center; }
+    .cv-header__contact   { flex-wrap: wrap; justify-content: center; }
+    .cv-header__name      { font-size: 1.8rem; white-space: normal; }
+}*/
+/* HeaderComponent.razor.css
+   Premium CV header with professional dark blue background
+   Matches the PDF design exactly with refined spacing & typography */
+
+/* ── Professional Dark Band ── */
+.cv-header {
+    background: linear-gradient(135deg, #2d3e50 0%, #3a4a5f 100%);
+    overflow: hidden;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+    /* ── Container for flex layout ── */
+    .cv-header .d-flex {
+        gap: 0;
+        align-items: stretch;
+    }
+
+/* ── Professional Photo: Sharp, Clean Look ── */
+.cv-header__photo {
+    width: 180px;
+    height: 200px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    flex-shrink: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ── Text Content Block ── */
+.cv-header > .d-flex > div:not(.cv-header__photo) {
+    padding: 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+}
+
+/* ── Name: Large, Clean, Premium ── */
+.cv-header__name {
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: 0.8px;
+    color: #ffffff;
+    margin: 0 0 0.5rem;
+    white-space: nowrap;
+    text-transform: none;
+}
+
+/* ── Role/Title: Elegant Gray ── */
+.cv-header__role {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: #c8cfd8;
+    letter-spacing: 0.3px;
+    margin-bottom: 1.25rem;
+    max-width: 100%;
+}
+
+/* ── Contact Information Row ── */
+.cv-header__contact {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2rem;
+    font-size: 0.85rem;
+    color: #d4dae6;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    word-break: keep-all;
+}
+
+/* ── Separator styling ── */
+.cv-header__sep {
+    color: rgba(255, 255, 255, 0.25);
+    font-weight: 200;
+    margin: 0 -0.4rem;
+}
+
+/* ── Contact Item Spacing ── */
+.cv-header__contact span {
+    white-space: nowrap;
+}
+
+/* ── Responsive Design ── */
+@media (max-width: 991px) {
+    .cv-header__photo {
+        width: 150px;
+        height: 170px;
+    }
+
+    .cv-header > .d-flex > div:not(.cv-header__photo) {
+        padding: 1.75rem 2rem;
+    }
+
+    .cv-header__name {
+        font-size: 2.2rem;
+        letter-spacing: 0.5px;
+    }
+
+    .cv-header__role {
+        font-size: 0.9rem;
+    }
+
+    .cv-header__contact {
+        font-size: 0.8rem;
+        gap: 1.5rem;
+    }
+}
+
+/* ── Tablet & Mobile ── */
+@media (max-width: 767px) {
+    .cv-header .d-flex {
+        flex-direction: column;
+    }
+
+    .cv-header__photo {
+        width: 100%;
+        height: 140px;
+    }
+
+    .cv-header > .d-flex > div:not(.cv-header__photo) {
+        padding: 1.5rem 1.5rem;
+        text-align: center;
+    }
+
+    .cv-header__name {
+        font-size: 1.8rem;
+        white-space: normal;
+    }
+
+    .cv-header__contact {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        font-size: 0.75rem;
+        border-top: none;
+        padding-top: 0.75rem;
+    }
+
+    .cv-header__sep {
+        display: none;
+    }
+
+    .cv-header__contact span:not(.cv-header__sep) {
+        flex-basis: 100%;
+        text-align: center;
+    }
+}

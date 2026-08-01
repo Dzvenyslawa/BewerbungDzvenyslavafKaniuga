@@ -1,0 +1,54 @@
+@* Experience *@
+
+<section class="mb-4">
+    <h2 class="cv-h2">Berufserfahrung</h2>
+
+    @foreach (var job in Jobs)
+    {
+        <div class="mb-5">
+            <!-- Date + Title + Company -->
+            <div class="row align-items-start mb-3">
+                <div style="width: 150px; flex-shrink: 0;">
+                    <div class="cv-period">@job.Period</div>
+                </div>
+                <div style="flex: 1; padding-left: 2rem;">
+                    <div class="cv-entry-title">@job.Title</div>
+                    <div class="cv-entry-company">@job.Company</div>
+                </div>
+            </div>
+
+            <!-- Bullets -->
+            @if (job.Bullets?.Any() == true)
+            {
+                <ul class="cv-bullets">
+                    @foreach (var b in job.Bullets)
+                    {
+                        <li><strong>@b.Label</strong> — @b.Text</li>
+                    }
+                </ul>
+            }
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter]
+    public List<Job> Jobs { get; set; } = new()
+    {
+        new("09/2024 – 06/2026", "Auszubildende – Anwendungsentwicklung", "LOSY GmbH, Hannover", new()
+        {
+            new("Full-Stack-Entwicklung (C#/.NET, Blazor)", "Mitarbeit an einem mandantenfähigen ERP-Produkt; Datenzugriff über LINQ/EF Core; KI-gestützte Code-Generierung (VS Copilot) mit eigener fachlicher Steuerung; Refactoring mit DevExpress."),
+            new("Debugging über alle Schichten", "systematische Fehlersuche von der Datenbank bis zur Oberfläche."),
+            new("Datenbanken & Reverse Engineering", "praktische Arbeit mit MS SQL (Tabellen, Backups über SSMS); Rekonstruktion eines komplexen Schemas und eigenständige Identifikation eines Architekturfehlers (Zirkelbezug)."),
+            new("T-SQL & Datenmigration", "über 30 T-SQL-Aufgaben; Mitwirkung an der Datenmigration auf eine neue Plattformversion sowie eigenständige Migration SQLite → MariaDB."),
+            new("Content & Business-Analyse", "tiefgehende Analyse der Softwarelösung, aufbereitet als Content für Website und Social Media (C1-Niveau); LinkedIn-Administration und Netzwerkaufbau potenzieller Geschäftskontakte."),
+            new("Vertriebsinitiative", "eigenständige Suche nach provisionsbasiertem Vertriebspartner; Mitwirkung an der Unternehmensdarstellung.")
+        }),
+        new("04/2024 – 06/2024", "Praktikantin – Anwendungsentwicklung", "LOSY GmbH, Hannover", new()
+        {
+            new("Erste Praxis", "Entwicklung von Oberflächen und Geschäftslogik im .NET-Umfeld (C#, Blazor) unter Anleitung erfahrener Entwickler.")
+        })
+    };
+    public record Bullet(string Label, string Text);
+    public record Job(string Period, string Title, string Company, List<Bullet> Bullets);
+}

@@ -1,0 +1,22 @@
+@* Signature block — place, date and handwritten signature (like the PDF footer) *@
+
+<div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mt-4 pt-3 border-top">
+
+    @* Left: place and date *@
+    <div class="cv-signature__place">
+        @Place, den @Date
+    </div>
+
+    @* Right: handwritten signature image *@
+    <div class="text-center">
+        <img src="@SignatureUrl" alt="Unterschrift" class="cv-signature__img" />
+        <div class="cv-signature__name">@Name</div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Place { get; set; } = "Barsinghausen";
+    [Parameter] public string Date { get; set; } = DateTime.Now.ToString("dd.MM.yyyy");
+    [Parameter] public string Name { get; set; } = "Dzvenyslava Kaniuga";
+    [Parameter] public string SignatureUrl { get; set; } = "img/Unterschrift.png";
+}

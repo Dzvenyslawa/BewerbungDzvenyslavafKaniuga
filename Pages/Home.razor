@@ -1,0 +1,56 @@
+﻿@* @page "/"
+
+<div class="cv-sheet container-lg my-4 bg-white shadow-sm rounded-3 overflow-hidden p-0" style="max-width:960px;">
+
+    <HeaderComponent />
+
+    <div class="p-4 p-md-5 pt-md-4">
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+                <ProfileComponent />
+                <EducationComponent />
+                <ExperienceComponent />
+                <SignatureComponent />
+                
+            </div>
+
+            <div class="col-lg-5 cv-sidebar ps-lg-4">
+                <PersonalDataComponent />
+                <SkillsComponent />
+                <LanguagesComponent />
+                <InterestsComponent />
+            </div>
+
+        </div>
+    </div>
+</div>
+ *@
+@page "/"
+
+<div class="cv-sheet container-lg my-4 bg-white shadow-sm rounded-3 overflow-hidden p-0" style="max-width:960px;">
+
+    <HeaderComponent />
+
+    <div class="p-4 p-md-5 pt-md-4">
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+                <ProfileComponent />
+                <EducationComponent />
+                <ExperienceComponent />
+            </div>
+
+            <div class="col-lg-5 cv-sidebar ps-lg-4">
+                <PersonalDataComponent />
+                <SkillsComponent />
+                <LanguagesComponent />
+                <InterestsComponent />
+            </div>
+
+        </div>
+
+        @* Signature block — full width, at the bottom *@
+        <SignatureComponent />
+    </div>
+</div>

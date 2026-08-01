@@ -1,0 +1,22 @@
+/* CSS for SignatureComponent component */
+/* SignatureComponent.razor.css */
+
+.cv-signature__place {
+    color: var(--cv-muted);
+    font-size: .9rem;
+}
+
+.cv-signature__img {
+    height: 55px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto .2rem;
+}
+
+.cv-signature__name {
+    color: var(--cv-muted);
+    font-size: .8rem;
+    border-top: 1px solid var(--cv-line);
+    padding-top: .25rem;
+    min-width: 180px;
+}

@@ -1,0 +1,14 @@
+
+/* InterestsComponent.razor.css — Minimal scoped styles */
+/* Badge styling for interests */
+
+.cv-interest-badge {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.82rem;
+    color: var(--cv-primary);
+    background: #eef1f5;
+    border: 1px solid var(--cv-line);
+    border-radius: 999px;
+    white-space: nowrap;
+}

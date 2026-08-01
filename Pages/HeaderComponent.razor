@@ -1,0 +1,58 @@
+@* Pages/HeaderComponent.razor
+   Premium CV Header Component
+   Professional design with dark background, clean typography, and optimized layout *@
+
+<header class="cv-header">
+    <div class="d-flex align-items-stretch">
+        @* Professional Photo - Left Side *@
+        <img src="@PhotoUrl"
+             alt="@Name"
+             class="cv-header__photo"
+             loading="lazy" />
+
+        @* Text Content - Right Side *@
+        <div>
+            <h1 class="cv-header__name">@Name</h1>
+            <div class="cv-header__role">@Role</div>
+
+            @* Contact Information *@
+            <div class="cv-header__contact">
+                <span>📍 @Location</span>
+                <span class="cv-header__sep">|</span>
+                <span>✉ @Email</span>
+                <span class="cv-header__sep">|</span>
+                <span>📱 @Phone</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+@code {
+    /// <summary>Full name displayed in the header</summary>
+    [Parameter]
+    public string Name { get; set; } = "Dzvenyslava Kaniuga";
+
+    /// <summary>Professional title / role</summary>
+    [Parameter]
+    public string Role { get; set; } = "Umschülerin zur Fachinformatikerin für Anwendungsentwicklung";
+
+    /// <summary>Business address</summary>
+    [Parameter]
+    public string Location { get; set; } = "Barrigser Str. 3, 30890 Barsinghausen";
+
+    /// <summary>Email address</summary>
+    [Parameter]
+    public string Email { get; set; } = "dzvinkaunique@gmail.com";
+
+    /// <summary>Phone number</summary>
+    [Parameter]
+    public string Phone { get; set; } = "0151 1844 1759";
+
+    /// <summary>LinkedIn profile URL</summary>
+    [Parameter]
+    public string LinkedIn { get; set; } = "/in/dzvenyslava-kaniuga";
+
+    /// <summary>Path to profile photo</summary>
+    [Parameter]
+    public string PhotoUrl { get; set; } = "img/B2BPic.jpeg";
+}

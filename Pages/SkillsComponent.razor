@@ -1,0 +1,36 @@
+@* Skills Component — Bootstrap + Minimal CSS *@
+
+<section class="mb-4">
+    <h3 class="cv-h3">Kenntnisse</h3>
+
+    @foreach (var skill in Items)
+    {
+        <div class="cv-skill">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="cv-skill__name">@skill.Name</span>
+                <small class="text-muted">@skill.Level%</small>
+            </div>
+            <div class="cv-skill__track">
+                <div class="cv-skill__fill" style="width: @(skill.Level)%"></div>
+            </div>
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter]
+    public List<Skill> Items { get; set; } = new()
+    {
+        new("C# / .NET", 92),
+        new("Blazor", 88),
+        new("Entity Framework / LINQ", 82),
+        new("MS SQL / T-SQL", 88),
+        new("SQLite / MariaDB", 72),
+        new("JavaScript (Grundlagen)", 55),
+        new("Java (Grundlagen)", 55),
+        new("Git / GitHub", 78),
+        new("KI-Prompting / VS Copilot", 90)
+    };
+
+    public record Skill(string Name, int Level);
+}

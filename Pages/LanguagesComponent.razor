@@ -1,0 +1,33 @@
+@* Languages with bars (sidebar) *@
+
+<section class="mb-4">
+    <h3 class="cv-h3">Sprachen</h3>
+
+    @foreach (var l in Items)
+    {
+        <div class="cv-lang">
+            <div class="cv-lang__row">
+                <span class="cv-lang__name">@l.Name</span>
+                <span class="cv-lang__level">@l.Level</span>
+            </div>
+            <div class="cv-lang__track">
+                <div class="cv-lang__fill" style="width:@(l.Percent)%"></div>
+            </div>
+            @if (!string.IsNullOrEmpty(l.Note))
+            {
+                <div class="cv-lang__note">@l.Note</div>
+            }
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter]
+    public List<Lang> Items { get; set; } = new()
+    {
+        new("Ukrainisch", "Muttersprache", 100),
+        new("Deutsch", "Verhandlungssicher", 85, "B2 zertifiziert · C1-Niveau in Vorbereitung"),
+        new("Englisch", "Fließend", 70, "B2")
+    };
+    public record Lang(string Name, string Level, int Percent, string? Note = null);
+}
